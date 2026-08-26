@@ -9,9 +9,9 @@ export default function Footer() {
           {/* Razón Social y Descripción */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <img 
-                src="logo-icon-white.svg" 
-                alt="Web Nova Solutions" 
+              <img
+                src="logo-icon-white.svg"
+                alt="Web Nova Solutions"
                 className="h-10 w-10"
               />
               <h3 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#3836FE] to-blue-400">
@@ -57,7 +57,7 @@ export default function Footer() {
                 <Mail className="h-5 w-5" />
                 <span>david11barreto11@gmail.com</span>
               </a>
-              <a href="tel:+51933238447" className="flex items-center gap-3 text-gray-400 hover:text-[#3836FE] transition-colors">
+              <a href="tel:+51933594773" className="flex items-center gap-3 text-gray-400 hover:text-[#3836FE] transition-colors">
                 <Phone className="h-5 w-5" />
                 <span>+51 933 238 447</span>
               </a>
@@ -66,15 +66,15 @@ export default function Footer() {
             <div className="pt-2">
               <h5 className="text-gray-300 mb-3">Síguenos</h5>
               <div className="flex gap-4">
-            
+
                 <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="bg-gray-800 p-2 rounded-full hover:bg-[#3836FE] transition-colors">
                   <Instagram className="h-5 w-5" />
                 </a>
-                
+
                 <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="bg-gray-800 p-2 rounded-full hover:bg-[#3836FE] transition-colors">
                   <Github className="h-5 w-5" />
                 </a>
-                <a href="https://wa.me/51933238447" target="_blank" rel="noopener noreferrer" className="bg-gray-800 p-2 rounded-full hover:bg-[#25D366] transition-colors">
+                <a href="https://wa.me/51933594773" target="_blank" rel="noopener noreferrer" className="bg-gray-800 p-2 rounded-full hover:bg-[#25D366] transition-colors">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
                     <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
@@ -86,7 +86,7 @@ export default function Footer() {
 </svg>
 
                 </a>
-                
+
               </div>
             </div>
           </div>

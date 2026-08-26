@@ -48,7 +48,7 @@ const HeroSection = () => (
         </h2>
 
         <a
-          href="https://wa.me/51933238447?text=Hola,%20vi%20tu%20página%20web%20y%20estoy%20interesado%20en%20tus%20servicios"
+          href="https://wa.me/51933594773?text=Hola,%20vi%20tu%20página%20web%20y%20estoy%20interesado%20en%20tus%20servicios"
           target="_blank"
           rel="noopener noreferrer"
           className="w-fit px-8 py-4 rounded-full bg-white text-black font-bold text-lg hover:bg-gray-100 transition-colors"
@@ -155,7 +155,7 @@ const TeamSection = () => (
         <h2 className="text-4xl md:text-6xl font-extrabold mb-4">
           <span className="bg-gradient-to-r from-white to-[#3836FE] bg-clip-text text-transparent">
             Nuestro&nbsp;
-          </span> 
+          </span>
           <span className="bg-gradient-to-r from-[#3836FE] to-[#8A2BE2] bg-clip-text text-transparent">
              Equipo
           </span>
