@@ -90,6 +90,11 @@ export const PROJECTS = [
     b: "Consultas ilimitadas desde tu propio sistema, en segundos.",
     g: ["REST", "JSON", "Sin límites"],
     m: [["Sin límites", "de consultas"]],
+    images: [
+       "/img/api-shalom-1.png",
+      "/img/api-shalom-2.png",
+        "/img/api-shalom-3.png",
+     ],
   },
   // {
   //   c: "api",
