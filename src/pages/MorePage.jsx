@@ -1,110 +1,137 @@
-import Footer from "../component/Footer";
-import Navbar from "../component/Navbar";
-import WhatsAppButton from "../component/WhatsAppButton";
+import Layout from "../component/Layout";
+import Reveal from "../component/Reveal";
+import ImageSlot from "../component/ImageSlot";
+import usePageMeta from "../hooks/usePageMeta";
+import { image } from "../data/site";
 
-function MorePage() {
+const HISTORY = [
+  {
+    tag: "El inicio",
+    title: "Nació de un problema real",
+    text: "Vimos a empresas perder horas en tareas que un programa resuelve en minutos. Empezamos creando sitios web y entendimos que el verdadero valor estaba en el software detrás.",
+    img: "historia-1.jpg",
+  },
+  {
+    tag: "El giro",
+    title: "De sitios web a sistemas",
+    text: "Pasamos de páginas informativas a sistemas a medida, scripts y scrapers que atacan los cuellos de botella de cada cliente.",
+    img: "historia-2.jpg",
+  },
+  {
+    tag: "Hoy",
+    title: "Sistemas, APIs, bots y scrapers",
+    text: "Desarrollamos sistemas de transporte, asistentes con IA, APIs de datos, bots de Telegram y scrapers de decenas de portales.",
+    img: "historia-3.jpg",
+  },
+  {
+    tag: "Lo que viene",
+    title: "Reservas para barberías y pagos con Yape y Plin",
+    text: "Nuestros próximos sistemas llevan la automatización a negocios de servicios y a la verificación de pagos del día a día.",
+    img: "historia-4.jpg",
+  },
+];
+
+const VALUES = [
+  ["Resultados medibles", "Si no se puede medir, no lo prometemos.", "s2"],
+  ["Simple y rápido", "Entregas pequeñas y frecuentes, sin burocracia ni sorpresas al final.", "s4 cy"],
+  ["Trato directo", "Hablas con las personas que construyen tu software, sin intermediarios.", "s4"],
+  ["Tecnología con propósito", "Cada línea de código resuelve un problema real.", "s2"],
+];
+
+export default function MorePage() {
+  usePageMeta(
+    "Nosotros | WebNova",
+    "Conoce la historia, misión y visión de WebNova."
+  );
+
   return (
-    <>
-    <div className="bg-black min-h-screen">
-      <Navbar />
-      
-      {/* WhatsApp Floating Button */}
-      <WhatsAppButton />
-
-      {/* Hero Section */}
-      <div className="pt-28 pb-20 bg-gradient-to-b from-[#3836FE] to-black">
-        <div className="container mx-auto px-4 flex flex-col items-center gap-8 text-center">
-          <img
-            src="logo-icon-white.svg"
-            className="max-w-[200px] md:max-w-[350px] drop-shadow-xl hover:scale-105 transition-transform duration-300"
-            alt="Web Nova Solutions"
-          />
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white">
-            Web <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200">Nova Solutions</span>
-          </h2>
-          <p className="text-xl text-gray-300 max-w-2xl">
-            Innovación y tecnología para transformar tu negocio
+    <Layout>
+      <section className="hh">
+        <div className="w">
+          <div className="st">
+            WebNova<i>.</i>
+          </div>
+          <p
+            className="sub"
+            style={{ fontSize: 24, color: "#fff", maxWidth: "36ch", margin: "30px 0 44px" }}
+          >
+            Sistemas, APIs, bots y scrapers hechos en Perú para que tu negocio
+            trabaje más con menos esfuerzo.
           </p>
+          <Reveal
+            as={ImageSlot}
+            src={image("nosotros.jpg")}
+            alt="WebNova"
+            style={{ aspectRatio: "21/9" }}
+          />
         </div>
-      </div>
+      </section>
 
-      {/* Content Sections */}
-      <div className="container mx-auto px-4 py-16 space-y-24">
-        {/* Historia Section */}
-        <div className="flex flex-col lg:flex-row gap-12 items-center">
-          <div className="lg:w-1/2">
-            <div className="bg-[#3836FE]/10 rounded-full w-fit px-6 py-2 mb-6">
-              <span className="text-[#3836FE] font-semibold">Nuestros Orígenes</span>
-            </div>
-            <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Nuestra <span className="text-[#3836FE]">Historia</span>
-            </h3>
-            <p className="text-gray-300 mb-6 text-lg leading-relaxed">
-              Nova Solutions RUC:20613267493 nació con la firme convicción de que no solo los adultos pueden lograr grandes cosas. Creemos que todo lo que se necesita es un objetivo que inspire nuestra mente y corazón, y, por supuesto, mucho esfuerzo.
-            </p>
-            <p className="text-gray-300 text-lg leading-relaxed">
-              Somos un grupo de jóvenes con una visión a largo plazo, dispuestos a desafiar todo obstáculo que se nos presente. Nuestro propósito es llevar nuestro conocimiento a lugares donde se pueda hacer una diferencia real y brindar soluciones que hagan la vida más fácil a nuestros clientes.
-            </p>
-          </div>
-          <div className="lg:w-1/2 flex justify-center">
-            <img 
-              src="/history.svg" 
-              alt="Nuestra Historia"
-              className="w-full max-w-md rounded-lg shadow-2xl hover:scale-105 transition-transform duration-300"
-            />
-          </div>
-        </div>
-
-        {/* Misión Section */}
-        <div className="flex flex-col lg:flex-row-reverse gap-12 items-center bg-gradient-to-br from-[#3836FE] to-black rounded-3xl p-8 border border-gray-700">
-          <div className="lg:w-1/2">
-            <div className="bg-[#3836FE]/10 rounded-full w-fit px-6 py-2 mb-6">
-              <span className="text-[#3836FE] font-semibold">Nuestro Propósito</span>
-            </div>
-            <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Nuestra <span className="text-[#3836FE]">Misión</span>
-            </h3>
-            <p className="text-gray-300 text-lg leading-relaxed">
-              La misión de Nova Solutions es ofrecer soluciones innovadoras y accesibles que faciliten la vida de nuestros clientes, aprovechando el conocimiento y la pasión de un equipo joven y comprometido con el futuro. Nos esforzamos por transformar desafíos en oportunidades a través de la tecnología, el esfuerzo y el trabajo en equipo.
-            </p>
-          </div>
-          <div className="lg:w-1/2 flex justify-center">
-            <img 
-              src="/mision.svg" 
-              alt="Nuestra Misión"
-              className="w-full max-w-md rounded-lg shadow-2xl hover:scale-105 transition-transform duration-300"
-            />
+      <section>
+        <div className="w">
+          <h2>Nuestra historia.</h2>
+          <div className="tl">
+            {HISTORY.map((item, index) => {
+              const reversed = index % 2 === 1;
+              return (
+                <div className="ti" key={item.title}>
+                  <Reveal className={reversed ? "r" : "l"}>
+                    <small>{item.tag}</small>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </Reveal>
+                  <Reveal
+                    as={ImageSlot}
+                    className={reversed ? "l" : "r"}
+                    src={image(item.img)}
+                    alt={item.title}
+                    delay={0.09}
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
+      </section>
 
-        {/* Visión Section */}
-        <div className="flex flex-col lg:flex-row gap-12 items-center">
-          <div className="lg:w-1/2">
-            <div className="bg-[#3836FE]/10 rounded-full w-fit px-6 py-2 mb-6">
-              <span className="text-[#3836FE] font-semibold">Nuestro Futuro</span>
-            </div>
-            <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Nuestra <span className="text-[#3836FE]">Visión</span>
-            </h3>
-            <p className="text-gray-300 text-lg leading-relaxed">
-              La visión de Nova Solutions es convertirnos en una startup tecnológica líder, especializada en la automatización de procesos. Queremos ser reconocidos por desarrollar soluciones innovadoras que optimicen la eficiencia y productividad de las empresas, ayudándolas a enfrentar los desafíos del futuro de manera más ágil y efectiva.
-            </p>
+      <section>
+        <div className="w">
+          <h2>Misión y visión.</h2>
+
+          <div className="mv">
+            <Reveal className="l">
+              <small>Misión</small>
+              <p>
+                Automatizar lo repetitivo para que las empresas se dediquen a lo
+                que realmente las hace crecer.
+              </p>
+            </Reveal>
+            <Reveal className="r" delay={0.09}>
+              <small>Visión</small>
+              <p>
+                Ser el socio tecnológico de referencia de las pymes y startups de
+                Latinoamérica.
+              </p>
+            </Reveal>
           </div>
-          <div className="lg:w-1/2 flex justify-center">
-            <img 
-              src="/vision.svg" 
-              alt="Nuestra Visión"
-              className="w-full max-w-md rounded-lg shadow-2xl hover:scale-105 transition-transform duration-300"
-            />
+
+          <div className="bento">
+            {VALUES.map(([title, text, className], index) => (
+              <Reveal
+                as="article"
+                key={title}
+                className={`card ${className}`}
+                delay={index * 0.09}
+              >
+                <div className="cb">
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
-      </div>
-
-    
-    </div>
-    <Footer />
-    </>
+      </section>
+    </Layout>
   );
 }
-
-export default MorePage;

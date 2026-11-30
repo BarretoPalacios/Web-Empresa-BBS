@@ -1,10 +1,9 @@
 // components/WhatsAppButton.jsx
-import React from 'react';
 
 const WhatsAppButton = () => {
   return (
     <a
-      href="https://wa.me/51933594773?text=Hola,%20vi%20tu%20página%20web%20y%20estoy%20interesado%20en%20tus%20servicios"
+      href="https://wa.me/51924325483?text=Hola,%20vi%20tu%20página%20web%20y%20estoy%20interesado%20en%20tus%20servicios"
       className="z-30 fixed bottom-6 right-6 bg-[#25D366] p-4 rounded-full shadow-lg hover:bg-[#128C7E] transition-all duration-300 group "
       aria-label="Contactar por WhatsApp"
     >

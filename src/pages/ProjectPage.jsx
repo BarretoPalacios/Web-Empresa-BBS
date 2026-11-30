@@ -1,51 +1,139 @@
-import Footer from "../component/Footer";
-import Navbar from "../component/Navbar";
-import Projects from "../component/Projects";
-import WhatsAppButton from "../component/WhatsAppButton";
+import { useState } from "react";
+import Layout from "../component/Layout";
+import Reveal from "../component/Reveal";
+import ImageSlot from "../component/ImageSlot";
+import usePageMeta from "../hooks/usePageMeta";
+import {
+  CATEGORY_LABEL,
+  FILTERS,
+  PROJECTS,
+  projectImages,
+} from "../data/projects";
 
-function ProjectPage() {
-  return (
-   <>
-    <div className="  min-h-screen">
-      <Navbar />
+function ProjectGallery({ project }) {
+  const images = projectImages(project);
 
-      {/* Botón de WhatsApp flotante */}
-      <WhatsAppButton />
-
-      {/* Hero Section */}
-
-      <div className="pt-28 pb-20 bg-gradient-to-b from-[#3836FE] to-black">
-        <div className="container mx-auto px-4 flex flex-col md:flex-row justify-center items-center gap-8">
-          <div className="text-center md:text-left max-w-2xl">
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
-              <span className="text-white">Nuestros </span>
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200">
-                Proyectos
-              </span>
-            </h2>
-            <p className="text-xl text-gray-300 mb-8">
-              Descubre las soluciones innovadoras que hemos creado para nuestros
-              clientes
-            </p>
-          </div>
-          <img
-            src="hero-project.svg"
-            className="max-w-xs md:max-w-md drop-shadow-2xl hover:scale-105 transition-transform duration-300"
-            alt="Ilustración de proyectos"
+  if (project.c === "bot") {
+    return (
+      <div className="gp">
+        {images.map((src, index) => (
+          <ImageSlot
+            key={src}
+            src={src}
+            alt={`${project.t} - captura ${index + 1}`}
           />
-        </div>
+        ))}
       </div>
+    );
+  }
 
-      {/* Contenedor de proyectos */}
-      <div className="relative bg-black  px-6">
-        <div className="max-w-7xl mx-auto">
-          <Projects />
-        </div>
+  return (
+    <>
+      <ImageSlot className="wd" src={images[0]} alt={project.t} />
+      <div className="th2">
+        <ImageSlot src={images[1]} alt={`${project.t} - detalle 1`} />
+        <ImageSlot src={images[2]} alt={`${project.t} - detalle 2`} />
       </div>
-    </div>
-    <Footer />
     </>
   );
 }
 
-export default ProjectPage;
+function ProjectItem({ project, index, filter }) {
+  const reversed = index % 2 === 1;
+  const hidden = filter !== "all" && project.c !== filter;
+
+  return (
+    <article
+      className={`pr ${reversed ? "rev" : ""} ${hidden ? "hide" : ""}`.trim()}
+      data-c={project.c}
+    >
+      <Reveal className={reversed ? "r" : "l"}>
+        <ProjectGallery project={project} />
+      </Reveal>
+
+      <Reveal className={reversed ? "l" : "r"} delay={0.09}>
+        <span className="tag c">{CATEGORY_LABEL[project.c]}</span>
+        {project.s ? <span className="tag">Próximamente</span> : null}
+        <h2>{project.t}</h2>
+        <p>{project.d}</p>
+
+        {project.m ? (
+          <div className="mt">
+            {project.m.map(([value, label]) => (
+              <div key={label}>
+                <span className="big c">{value}</span>
+                <small>{label}</small>
+              </div>
+            ))}
+          </div>
+        ) : null}
+
+        <div className="vs">
+          <div>
+            <small>Antes</small>
+            {project.a}
+          </div>
+          <div className="y">
+            <small>Después</small>
+            {project.b}
+          </div>
+        </div>
+
+        <div style={{ marginTop: 18 }}>
+          {project.g.map((tag) => (
+            <span key={tag} className="tag">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </Reveal>
+    </article>
+  );
+}
+
+export default function ProjectPage() {
+  const [filter, setFilter] = useState("all");
+
+  usePageMeta(
+    "Proyectos | WebNova",
+    "Sistemas a medida, APIs, bots de Telegram, scripts y scrapers desarrollados por WebNova."
+  );
+
+  return (
+    <Layout>
+      <section className="ph">
+        <div className="w">
+          <h1>Proyectos que ahorran tiempo y ordenan tu operación.</h1>
+          <p className="sub">
+            Sistemas, APIs, bots y scrapers: cada uno con su problema, su
+            solución y su antes y después.
+          </p>
+
+          <div className="f">
+            {FILTERS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={filter === item.id ? "on" : ""}
+                onClick={() => setFilter(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="w">
+        {PROJECTS.map((project, index) => (
+          <ProjectItem
+            key={project.t}
+            project={project}
+            index={index}
+            filter={filter}
+          />
+        ))}
+      </div>
+    </Layout>
+  );
+}
